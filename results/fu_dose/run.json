@@ -1,0 +1,33 @@
+{
+ "seeds": [
+  77042,
+  77043,
+  77044,
+  77045,
+  77046
+ ],
+ "fractions": [
+  1,
+  5,
+  10,
+  25,
+  50
+ ],
+ "client_counts": [
+  1,
+  2,
+  5
+ ],
+ "shards": 4,
+ "clients": 20,
+ "rule": "youden",
+ "train_config": "standard",
+ "threads_per_seed": 2,
+ "data_dir": "data/processed/connected_v3_auxfit_log1p_seed42",
+ "data_content_sha256": "52d233f0418bfdb13c4270889f772ae98a8b0587608a4bea457d4e545363c2f1",
+ "test_loaded": false,
+ "script_sha256_lf": "6cd39118b1c8fb41d26b970fbeaa24df4fe904fecf22a9b141dc818db784aadb",
+ "git_head": "03b3401686ca704cec0850a2b5e2ba0179914ed5",
+ "python": "3.13.2",
+ "started_local": "2026-11-22T21:10:43"
+}

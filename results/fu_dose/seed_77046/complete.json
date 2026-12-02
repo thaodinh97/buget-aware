@@ -1,0 +1,1 @@
+{"seed": 77046, "seconds": 296.81529830000363, "original": {"threshold": 4.284972186200321, "macro_f1": 0.9548888934117936, "fpr": 0.07210758172965454, "recall_attack": 0.9803189684424839, "macro_f1_default_threshold": 0.9513614759378488, "fpr_default_threshold": 0.08370044052863436, "recall_attack_default_threshold": 0.9807261621988462, "roc_auc": 0.981307512400661}}
