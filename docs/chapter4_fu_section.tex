@@ -1,0 +1,496 @@
+% Mục 4.1 thay thế, dùng pipeline log1p + ngưỡng Youden (cùng pipeline với phần Digital Twin).
+% Thay toàn bộ từ \section{Thực nghiệm về Federated Unlearning} đến ngay trước \section{Thực nghiệm về Digital Twin}.
+% Nguồn số liệu: results/fu_v3_log1p (docs/fu_v3_log1p_plan.md, docs/fu_v3_log1p_results.md); hình 12 yêu cầu: results/fu_table.
+% Các chỗ khác bản cũ được đánh dấu [sửa] hoặc [mới].
+\section{Thực nghiệm về Federated Unlearning}
+\subsection{Lý do chuyển hướng sang unlearn chính xác theo shard}
+\begin{itemize}
+    \item Với FU xấp xỉ, các request xóa tự nhiên không đảm bảo được hiệu ứng xóa. Bước quên không chứng minh được tác dụng.
+    \item Unlearn chính xác theo shard xóa dữ liệu theo cấu trúc: shard bị ảnh hưởng được train lại từ đầu trên dữ liệu còn giữ lại. Vì vậy, việc đo và chứng minh thuật toán FU sẽ được đảm bảo.
+    \item Chi phí của unlearn chính xác là số vòng train lại, đại lượng mà DT dự báo và điều phối được. Nhóm cảm thấy hướng này phù hợp hơn với khóa luận.
+\end{itemize}
+\subsection{Tiến hành thực nghiệm với kiến trúc shard}
+\textbf{Câu hỏi thực nghiệm}
+\begin{itemize}
+    \item \textbf{Q1}: Khi mọi yêu cầu đều ở mức mẫu, ensemble shard có giữ utility ngang một model đơn train lại không ?
+    \item \textbf{Q2}: Cấu trúc của chuỗi thay đổi chi phí và utility của các chính sách ra sao ? (cấu trúc ở đây là các yêu cầu xóa được rải đều vào các shard hay dồn vào 1 shard)
+    \item \textbf{Q3}: Gom yêu cầu theo cửa sổ đổi được bao nhiêu chi phí lấy bao nhiêu độ trễ, và cấu trúc chuỗi nào làm mất lợi ích đó ?
+\end{itemize}
+% [sửa] thêm mô tả tiền xử lý
+\textbf{Thiết lập}: 20 client, seed chia dữ liệu 42, 4 shards và 10 seed huấn luyện 60042--60051. Dữ liệu dùng cùng tiền xử lý với phần Digital Twin: mỗi đặc trưng số được giữ ở dạng chuẩn hóa z-score và bổ sung thêm giá trị $\log(1+x)$ của nó, cũng được chuẩn hóa theo tập train. Các chính sách được sử dụng cho thực nghiệm:
+\begin{table}[H]
+    \centering
+    \small\setstretch{1.0}
+    \begin{tabularx}{\textwidth}{|p{2.1cm}|>{\raggedright\arraybackslash}X|p{2.5cm}|p{3.2cm}|}
+         \hline
+         Chính sách & Cách xử lí & Ý nghĩa & Trade-off \\
+         \hline
+         Shard Full & Mỗi yêu cầu đến, train lại shards bị tác động, đủ 20 vòng trên dữ liệu còn lại & Chính sách xử lí ngay với số vòng đầy đủ & Có thể train lặp lại nhiều lần nếu nhiều yêu cầu cùng shard. \\
+         \hline
+         Shard Fixed & Mỗi yêu cầu đến, train lại shard bị tác động tương tự như "shard full", nhưng số vòng huấn luyện ít hơn & Giảm công tính toán & Chất lượng dự đoán có thể thấp hơn. \\
+         \hline
+         Utility Stop & Train lại shard từng vòng, kiểm tra chất lượng trên validation và dừng khi đạt điều kiện, tối đa 20 vòng. Nếu chưa đạt, huấn luyện bổ sung các shard đang dùng còn dưới 20 vòng. & Số vòng thích ứng theo chất lượng & Tiết kiệm nhưng phải kiểm tra và huấn luyện dự phòng. \\
+         \hline
+         Batch full 2 & Gom yêu cầu theo cửa sổ \(W=2\); cuối cửa sổ train lại mỗi shard bị tác động một lần, đủ 20 vòng & Giảm train lặp lại & Yêu cầu phải chờ; trong thời gian chờ model vẫn chứa ảnh hưởng dữ liệu cần xóa. \\
+         \hline
+         Batch full 5 & Tương tự như chính sách trên với \(W=5\) & Có thể gom nhiều yêu cầu hơn và tiết kiệm hơn & Đổi lại thời gian chờ dài hơn \\
+         \hline
+    \end{tabularx}
+    \caption{Các chính sách so sánh}
+    \label{tab:policy-fu}
+\end{table}
+
+% [mới] định nghĩa điều kiện dừng của Utility Stop
+Điều kiện dừng của Utility Stop là macro-F1 của ensemble trên validation không thấp hơn, và FPR không cao hơn, giá trị tương ứng của mô hình trước chuỗi quá $0{,}005$. Hai chỉ số này được đo ở ngưỡng mặc định của mô hình.
+
+Cấu hình được thiết lập như sau:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{5cm}|p{3.5cm}|}
+         \hline
+         Tham số & Giá trị \\
+         \hline
+         Thuật toán tối ưu & Adam \\
+         \hline
+         Learning rate & 0,01 \\
+         \hline
+         Số vòng FedAvg & 20 vòng \\
+         \hline
+         Local epochs & 2 \\
+         \hline
+         Batch size & 512 mẫu \\
+         \hline
+         Shard Fixed Rounds & 10 vòng \\
+         \hline
+    \end{tabular}
+    \caption{Cấu hình thực nghiệm}
+    \label{tab:config-FU}
+\end{table}
+
+
+Về cấu trúc chuỗi, ở đây, nhóm đề xuất 3 họ chuỗi, tức là 3 kịch bản thực nghiệm như sau:
+\begin{table}[H]
+    \centering
+    \small\setstretch{1.0}
+    \begin{tabularx}{\textwidth}{|p{2.5cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+         \hline
+         Kịch bản & Cách phân bố yêu cầu & Mục đích đánh giá \\
+         \hline
+         Proportional & Chọn client theo lượng dữ liệu còn được phép xóa & Làm kịch bản tham chiếu \\
+         \hline
+         Spread & Yêu cầu rải đều vào các shard khác nhau & Đánh giá khi các yêu cầu quên không rơi vào 1 cùng shard \\
+         \hline
+         Concentrated & Các yêu cầu tập trung vào shard lớn nhất & Đánh giá chi phí xử lí lặp lại và lợi ích của việc gom các yêu cầu để xử lí cùng lúc \\
+         \hline
+    \end{tabularx}
+    \caption{Các kịch bản phân bố yêu cầu xóa}
+    \label{tab:fu-scenarios}
+\end{table}
+Mỗi chuỗi gồm 20 yêu cầu, với thời điểm đến theo quá trình Poisson có tốc độ 1 yêu cầu trên một đơn vị thời gian mô phỏng. Kích thước yêu cầu được sinh theo phân phối log-normal; tổng lượng dữ liệu xóa của mỗi client được giới hạn ở 50\% số dòng ban đầu. Các kịch bản dùng chung thời điểm đến và kích thước yêu cầu dự kiến, nhưng số dòng thực sự xóa có thể bị cắt theo giới hạn của client. Model đơn huấn luyện lại từ đầu trên toàn bộ dữ liệu còn lại được dùng làm đối chứng cho Q1. Mô hình được huấn luyện 20 vòng ở các bước 5, 10, 15 và 20 của từng chuỗi. Số liệu chất lượng cuối chuỗi sử dụng bước 20.
+
+\subsection{Các tiêu chí đánh giá}
+% [sửa] thêm cách chọn ngưỡng
+Các tiêu chí trong Bảng~\ref{tab:fu-metrics} mô tả tính nhất quán của mô hình sau xóa, chất lượng dự đoán, chi phí tính toán và độ trễ chờ gom yêu cầu. Các chỉ số chất lượng được đo trên tập calibration. Như ở phần Digital Twin, ngưỡng phân loại của mỗi mô hình được chọn trên validation bằng quy tắc Youden: chọn ngưỡng $t$ làm cực đại $J(t)=\mathrm{TPR}(t)-\mathrm{FPR}(t)$, trong đó mẫu được dự đoán là attack khi điểm của mô hình không nhỏ hơn $t$. Ngưỡng được chọn lại sau mỗi lần xử lý yêu cầu. Tập validation còn được dùng để điều khiển Utility Stop; tập test không tham gia các số liệu trong phần này.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Các tiêu chí đánh giá thực nghiệm Federated Unlearning}
+    \label{tab:fu-metrics}
+    \begin{tabularx}{\textwidth}{@{}p{3.0cm}>{\raggedright\arraybackslash}X p{3.2cm}@{}}
+        \toprule
+        Tiêu chí & Định nghĩa và cách đo & Dạng thống kê \\
+        \midrule
+        Trùng bit với retrain & So sánh tham số của từng shard cuối chuỗi với mô hình huấn luyện lại từ đầu trên cùng dữ liệu còn lại, cùng seed và số vòng. & Số ensemble trùng bit trên tổng số chuỗi. \\
+        \addlinespace
+        Macro-F1 & Trung bình F1 của hai lớp normal và attack: $\mathrm{Macro\text{-}F1}=(F1_{\mathrm{normal}}+F1_{\mathrm{attack}})/2$, đo ở ngưỡng Youden. & Trung bình $\pm$ độ lệch chuẩn trên 10 seed. \\
+        \addlinespace
+        Tỷ lệ cảnh báo sai (FPR) & $\mathrm{FPR}=FP/(FP+TN)$, trong đó $FP$ là số mẫu normal bị dự đoán là attack và $TN$ là số mẫu normal được dự đoán đúng; đo ở ngưỡng Youden. & Trung bình $\pm$ độ lệch chuẩn trên 10 seed. \\
+        \addlinespace
+        % [mới]
+        Chỉ số không phụ thuộc ngưỡng & ROC-AUC; AP khi coi lớp normal là lớp dương; FPR tại ngưỡng lớn nhất còn đạt recall attack 0,95. & Trung bình trên 10 seed. \\
+        \addlinespace
+        Chi phí tính toán & Tổng số dòng dữ liệu còn lại được đưa vào các vòng huấn luyện lại; chuẩn hóa theo chi phí model đơn huấn luyện lại sau mỗi yêu cầu. & Tỷ lệ chi phí (\%); thêm độ lệch chuẩn nếu thay đổi theo seed. \\
+        \addlinespace
+        Độ trễ chờ gom lô & $L_i=t_i^{\mathrm{batch}}-t_i^{\mathrm{arrival}}$, với $t_i^{\mathrm{batch}}$ là thời điểm kết thúc cửa sổ chứa yêu cầu $i$. & Trung bình và lớn nhất trên 20 yêu cầu. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Với lớp $c$, $F1_c=2P_cR_c/(P_c+R_c)$, trong đó $P_c$ và $R_c$ lần lượt là precision và recall của lớp đó. Độ lệch chuẩn mẫu được tính bằng
+\[
+    s_x=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2},\qquad n=10.
+\]
+Đối với chi phí, ký hiệu $\mathcal{E}$ là tập các lượt huấn luyện lại, $N_e$ là số dòng của shard trong lượt $e$ và $R_e$ là số vòng thực hiện. Khi đó
+\[
+    C=\sum_{e\in\mathcal{E}}N_eR_e,\qquad
+    C_{\mathrm{rel}}=100\frac{C}{C_{\mathrm{single}}},\qquad
+    C_{\mathrm{single}}=20\sum_{k=1}^{20}|D_k|,
+\]
+trong đó $D_k$ là toàn bộ dữ liệu còn lại sau yêu cầu thứ $k$. Chi phí khởi tạo mô hình trước chuỗi không được tính vào $C$. Đơn vị dòng--vòng chưa nhân số local epoch; các chính sách đều dùng 2 local epoch. Mốc $C_{\mathrm{single}}$ được tính từ kích thước dữ liệu sau cả 20 yêu cầu; model đơn thực tế được huấn luyện để đo chất lượng tại các bước 5, 10, 15 và 20.
+
+\subsection{Kết quả thực nghiệm}
+% [sửa] nguồn số liệu
+% Nguồn số liệu: E:/buget-aware/results/fu_v3_log1p/{checks.json,stream_*/steps.csv,stream_*/exactness.csv}.
+% Tổng hợp bằng scripts/fu_v3_log1p/make_tables.py (chapter4_fu.tex); protocol docs/fu_v3_log1p_plan.md.
+Các bảng dưới đây tổng hợp ba kịch bản ở Bảng~\ref{tab:fu-scenarios} với cấu hình $S=4$ và 10 seed huấn luyện 60042--60051, tương ứng 30 chuỗi cho mỗi chính sách. Mỗi chuỗi gồm 20 yêu cầu xóa ở mức mẫu. Trừ khi được ghi riêng, chất lượng dự đoán được thống kê sau yêu cầu thứ 20; với Batch Full 2 và Batch Full 5, trạng thái cuối được lấy sau khi xử lý cửa sổ cuối cùng.
+
+\subsubsection{Thống kê đối chiếu mô hình sau xóa}
+\begin{table}[htbp]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Thống kê đối chiếu trạng thái mô hình sau xử lý yêu cầu xóa}
+    \label{tab:fu-exactness}
+    \begin{tabularx}{\textwidth}{@{}l *{3}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Chính sách & Số trạng thái được kiểm tra & Số trạng thái sai lệch dữ liệu & Ensemble cuối trùng bit với retrain \\
+        \midrule
+        Shard Full & 600 & 0 & 30/30 \\
+        Shard Fixed & 600 & 0 & 30/30 \\
+        Utility Stop & 600 & 0 & 30/30 \\
+        Batch Full 2 & 240 & 0 & 30/30 \\
+        Batch Full 5 & 120 & 0 & 30/30 \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+\end{table}
+
+Ở cuối chuỗi, Batch Full 2 và Batch Full 5 đều có 30/30 ensemble trùng bit với Shard Full. Với Utility Stop, đối chiếu retrain giữ cố định số vòng đã được chính sách lựa chọn; số vòng này phụ thuộc vào điều kiện dừng trên validation và mô hình trước khi xóa. Vì vậy, thống kê trùng bit của Utility Stop được hiểu có điều kiện theo số vòng.
+
+\subsubsection{Chất lượng dự đoán theo kịch bản}
+Bảng~\ref{tab:fu-f1} và Bảng~\ref{tab:fu-fpr} trình bày macro-F1 và FPR ở cuối chuỗi. Model đơn được huấn luyện trên đúng tập dữ liệu còn lại của từng kịch bản; bản thân model đơn luôn có một mô hình. Hai chính sách gom lô có cùng macro-F1 và FPR cuối chuỗi với Shard Full ở từng seed, nên dùng chung cột Shard Full trong hai bảng.
+
+% [sửa] số liệu mới
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Macro-F1 trên tập calibration sau yêu cầu thứ 20 ($S=4$)}
+    \label{tab:fu-f1}
+    \begin{tabularx}{\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Kịch bản & Model đơn & Shard Full & Shard Fixed & Utility Stop \\
+        \midrule
+        Proportional & $0{,}9534\pm0{,}0012$ & $0{,}9524\pm0{,}0016$ & $0{,}9430\pm0{,}0039$ & $0{,}9509\pm0{,}0031$ \\
+        \addlinespace
+        Spread & $0{,}9577\pm0{,}0039$ & $0{,}9552\pm0{,}0023$ & $0{,}9480\pm0{,}0049$ & $0{,}9504\pm0{,}0047$ \\
+        \addlinespace
+        Concentrated & $0{,}9510\pm0{,}0029$ & $0{,}9536\pm0{,}0013$ & $0{,}9529\pm0{,}0009$ & $0{,}9522\pm0{,}0022$ \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}\footnotesize
+    Mỗi ô là trung bình $\pm$ độ lệch chuẩn mẫu trên 10 seed; độ lệch chuẩn dùng mẫu số $n-1$. Ngưỡng của từng mô hình được chọn trên validation theo quy tắc Youden.
+    \end{minipage}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{FPR trên tập calibration sau yêu cầu thứ 20 ($S=4$)}
+    \label{tab:fu-fpr}
+    \begin{tabularx}{\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Kịch bản & Model đơn & Shard Full & Shard Fixed & Utility Stop \\
+        \midrule
+        Proportional & $0{,}0700\pm0{,}0037$ & $0{,}0798\pm0{,}0035$ & $0{,}0790\pm0{,}0060$ & $0{,}0797\pm0{,}0047$ \\
+        \addlinespace
+        Spread & $0{,}0614\pm0{,}0080$ & $0{,}0677\pm0{,}0040$ & $0{,}0659\pm0{,}0033$ & $0{,}0717\pm0{,}0079$ \\
+        \addlinespace
+        Concentrated & $0{,}0658\pm0{,}0091$ & $0{,}0731\pm0{,}0034$ & $0{,}0739\pm0{,}0022$ & $0{,}0732\pm0{,}0042$ \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}\footnotesize
+    Mỗi ô là trung bình $\pm$ độ lệch chuẩn mẫu trên 10 seed; độ lệch chuẩn dùng mẫu số $n-1$. Ngưỡng của từng mô hình được chọn trên validation theo quy tắc Youden.
+    \end{minipage}
+\end{table}
+
+% [sửa] đoạn diễn giải
+Trung bình macro-F1 của model đơn nằm trong khoảng 0,9510--0,9577; các khoảng tương ứng của Shard Full, Shard Fixed và Utility Stop lần lượt là 0,9524--0,9552, 0,9430--0,9529 và 0,9504--0,9522. So với model đơn, macro-F1 của Shard Full thấp hơn $0{,}0010$ ở kịch bản Proportional và $0{,}0025$ ở Spread, nhưng cao hơn $0{,}0026$ ở Concentrated. Gộp 30 chuỗi, chênh lệch ghép cặp theo seed là $-0{,}0003$, khoảng tin cậy bootstrap 95\% là $[-0{,}0018;\,+0{,}0012]$.
+
+FPR trung bình trong Bảng~\ref{tab:fu-fpr} nằm trong khoảng 0,0614--0,0798, tương ứng khoảng 6,1--8,0\% số mẫu normal; recall của lớp attack nằm trong khoảng 0,971--0,981. FPR của Shard Full cao hơn model đơn $0{,}0078$ khi gộp 30 chuỗi (khoảng tin cậy 95\%: $[+0{,}0049;\,+0{,}0106]$), tức khoảng 0,8 điểm phần trăm.
+
+Shard Fixed có macro-F1 thấp hơn Shard Full $0{,}0058$ khi gộp 30 chuỗi, nhưng FPR gần như không đổi ($-0{,}0006$), vì ngưỡng được chọn lại cho mô hình 10 vòng. Phần chênh lệch chuyển sang recall attack: ở kịch bản Proportional, recall của Shard Fixed là 0,971 so với 0,981 của Shard Full. Ở kịch bản Concentrated, chỉ shard lớn nhất được huấn luyện lại, nên hai chính sách gần như không khác nhau (macro-F1 chênh $0{,}0007$).
+
+% [mới] bảng chỉ số không phụ thuộc ngưỡng
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Chỉ số không phụ thuộc ngưỡng trên tập calibration sau yêu cầu thứ 20 ($S=4$)}
+    \label{tab:fu-threshold-free}
+    \begin{tabularx}{\textwidth}{@{}l l *{3}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Kịch bản & Mô hình & ROC-AUC & AP (normal) & FPR tại recall 0,95 \\
+        \midrule
+        Proportional & Model đơn & $0{,}9826$ & $0{,}9656$ & $0{,}0465$ \\
+         & Shard Full & $0{,}9793$ & $0{,}9601$ & $0{,}0640$ \\
+         & Shard Fixed & $0{,}9773$ & $0{,}9512$ & $0{,}0641$ \\
+         & Utility Stop & $0{,}9782$ & $0{,}9557$ & $0{,}0658$ \\
+        \midrule
+        Spread & Model đơn & $0{,}9849$ & $0{,}9696$ & $0{,}0426$ \\
+         & Shard Full & $0{,}9842$ & $0{,}9646$ & $0{,}0558$ \\
+         & Shard Fixed & $0{,}9815$ & $0{,}9540$ & $0{,}0561$ \\
+         & Utility Stop & $0{,}9812$ & $0{,}9494$ & $0{,}0588$ \\
+        \midrule
+        Concentrated & Model đơn & $0{,}9824$ & $0{,}9639$ & $0{,}0468$ \\
+         & Shard Full & $0{,}9807$ & $0{,}9584$ & $0{,}0588$ \\
+         & Shard Fixed & $0{,}9810$ & $0{,}9549$ & $0{,}0576$ \\
+         & Utility Stop & $0{,}9812$ & $0{,}9541$ & $0{,}0581$ \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}\footnotesize
+    Trung bình trên 10 seed. AP (normal) coi lớp normal là lớp dương. FPR tại recall 0,95 dùng ngưỡng lớn nhất còn đạt recall attack 0,95 trên calibration, chỉ để mô tả đường ROC, không phải ngưỡng vận hành.
+    \end{minipage}
+\end{table}
+
+ROC-AUC của mọi mô hình nằm trong khoảng 0,977--0,985. Ở recall attack 0,95, model đơn có FPR 0,043--0,047, còn các ensemble shard có 0,056--0,066. Khoảng cách này đã có trước khi xóa: ensemble ban đầu, trước yêu cầu đầu tiên, có FPR tại recall 0,95 là 0,058. Như vậy, phần FPR cao hơn của ensemble đến từ việc chia shard, không đến từ các lần xóa.
+
+% [mới] tiểu mục ablation tiền xử lý; có thể bỏ nếu không cần.
+\subsubsection{Ảnh hưởng của tiền xử lý đến FPR}
+Để đánh giá ảnh hưởng của tiền xử lý, nhóm chạy cùng thiết kế (cùng seed, cùng phân chia client và cùng chuỗi yêu cầu) trên dữ liệu chỉ chuẩn hóa z-score, với ngưỡng mặc định. Bảng~\ref{tab:fu-zscore-log1p} đặt kết quả hai cách cạnh nhau.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{So sánh ghép cặp giữa tiền xử lý z-score (ngưỡng mặc định) và log1p, cùng seed và cùng chuỗi yêu cầu, sau yêu cầu thứ 20}
+    \label{tab:fu-zscore-log1p}
+    \begin{tabularx}{\textwidth}{@{}l l *{4}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Kịch bản & Mô hình & FPR z-score, ngưỡng 0 & FPR log1p, ngưỡng 0 & FPR log1p, Youden & Recall log1p, Youden \\
+        \midrule
+        Proportional & Model đơn & $0{,}3202$ & $0{,}0814$ & $0{,}0700$ & $0{,}9782$ \\
+         & Shard Full & $0{,}3195$ & $0{,}1013$ & $0{,}0798$ & $0{,}9805$ \\
+         & Shard Fixed & $0{,}3220$ & $0{,}1415$ & $0{,}0790$ & $0{,}9711$ \\
+         & Utility Stop & $0{,}3206$ & $0{,}1029$ & $0{,}0797$ & $0{,}9790$ \\
+        \midrule
+        Spread & Model đơn & $0{,}3211$ & $0{,}0783$ & $0{,}0614$ & $0{,}9796$ \\
+         & Shard Full & $0{,}3141$ & $0{,}0759$ & $0{,}0677$ & $0{,}9792$ \\
+         & Shard Fixed & $0{,}3211$ & $0{,}1043$ & $0{,}0659$ & $0{,}9717$ \\
+         & Utility Stop & $0{,}3216$ & $0{,}0858$ & $0{,}0717$ & $0{,}9759$ \\
+        \midrule
+        Concentrated & Model đơn & $0{,}3193$ & $0{,}0913$ & $0{,}0658$ & $0{,}9745$ \\
+         & Shard Full & $0{,}3180$ & $0{,}0949$ & $0{,}0731$ & $0{,}9794$ \\
+         & Shard Fixed & $0{,}3185$ & $0{,}1235$ & $0{,}0739$ & $0{,}9790$ \\
+         & Utility Stop & $0{,}3196$ & $0{,}0949$ & $0{,}0732$ & $0{,}9781$ \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}\footnotesize
+    Trung bình trên 10 seed. Cột z-score lấy từ lần chạy trên dữ liệu chỉ chuẩn hóa z-score, cùng seed huấn luyện, cùng phân chia client và cùng chuỗi yêu cầu.
+    \end{minipage}
+\end{table}
+
+Với chuẩn hóa z-score và ngưỡng mặc định, FPR của mọi mô hình ở mức 0,314--0,322, tức khoảng 31--32\% số mẫu normal bị cảnh báo sai. Chỉ cần thêm biến đổi log1p, FPR ở ngưỡng mặc định giảm xuống 0,076--0,142. Khi chọn ngưỡng Youden, FPR giảm tiếp xuống 0,061--0,080, đổi lại recall attack giảm từ 0,987--0,999 xuống 0,971--0,981. Ở cả hai cách tiền xử lý, chênh lệch FPR giữa các chính sách nhỏ hơn nhiều so với chênh lệch do tiền xử lý. Vì vậy, FPR cao đến từ cách chuẩn hóa đặc trưng số, không đến từ cơ chế unlearn. Ở ngưỡng mặc định, mô hình 10 vòng của Shard Fixed có FPR cao hơn rõ so với Shard Full (0,104--0,142 so với 0,076--0,101); ngưỡng Youden đưa hai chính sách về cùng mức FPR.
+
+\subsubsection{Diễn biến Macro-F1 và FPR qua 12 yêu cầu xóa}
+
+% [sửa] ghi rõ đây là thí nghiệm riêng, cùng pipeline
+Các bảng trên trình bày chất lượng mô hình sau yêu cầu xóa thứ 20.
+Để theo dõi chất lượng sau từng lần xóa và đối chiếu với huấn luyện lại từ đầu ở mọi bước, nhóm thực hiện thêm một thí nghiệm riêng
+với 4 shard, chuỗi 12 yêu cầu và 10 seed huấn luyện khác (76042--76051), trên cùng tiền xử lý và cùng cách chọn ngưỡng như các bảng trên. Mỗi điểm trong
+Hình~\ref{fig:fu-stream-macro-f1} và Hình~\ref{fig:fu-stream-fpr}
+là giá trị trung bình trên 20 tổ hợp gồm 10 seed huấn luyện và hai
+kịch bản Spread, Proportional. Các chỉ số được đo trên tập calibration.
+Điểm ``gốc'' biểu thị mô hình trước khi xử lý yêu cầu đầu tiên.
+
+% Dữ liệu dùng chung cho hai hình. FPR đã đổi sang phần trăm.
+% Shard Full và retrain có cùng giá trị ở cả 13 điểm.
+% Nguồn: results/fu_table (docs/fu_table_results.md).
+\pgfplotstableread[col sep=space, row sep=\\]{
+step fOneFull fOneFixed fprFull fprFixed\\
+0    0.954392 0.954392  7.275678 7.275678\\
+1    0.954345 0.953696  7.185254 7.214236\\
+2    0.954250 0.953046  7.113378 7.186413\\
+3    0.954400 0.952227  7.145838 7.415952\\
+4    0.954381 0.948720  7.049617 7.422907\\
+5    0.954932 0.948801  7.060051 7.325527\\
+6    0.955514 0.947646  7.061210 7.281475\\
+7    0.955682 0.947117  7.204962 7.175980\\
+8    0.955118 0.947117  6.998609 7.204962\\
+9    0.955143 0.948186  6.995131 7.373058\\
+10   0.955737 0.947386  7.119175 7.305820\\
+11   0.955184 0.946756  7.134245 7.283793\\
+12   0.955063 0.947977  7.213077 7.407837\\
+}\fuStreamData
+
+\pgfplotsset{
+    fu stream axis/.style={
+        width=0.95\linewidth,
+        height=6.5cm,
+        xmin=-0.35, xmax=12.35,
+        xtick={0,1,...,12},
+        xticklabels={gốc,1,2,3,4,5,6,7,8,9,10,11,12},
+        xlabel={Sau yêu cầu xóa thứ},
+        axis lines*=left,
+        axis line style={draw=black!35},
+        tick style={draw=none},
+        ymajorgrids=true,
+        grid style={draw=black!12},
+        scaled y ticks=false,
+        tick label style={font=\footnotesize},
+        label style={font=\small},
+        legend style={
+            at={(0.5,1.03)}, anchor=south,
+            legend columns=3, draw=none,
+            font=\footnotesize, /tikz/column sep=2pt
+        }
+    },
+    fu reference line/.style={
+        draw=black!25, line width=4.5pt, mark=none
+    },
+    fu full line/.style={
+        draw=blue!70!cyan, line width=1.4pt,
+        mark=*, mark size=2.2pt,
+        mark options={fill=blue!70!cyan, draw=white, line width=0.6pt}
+    },
+    fu fixed line/.style={
+        draw=orange!85!red, line width=1.4pt,
+        mark=*, mark size=2.2pt,
+        mark options={fill=orange!85!red, draw=white, line width=0.6pt}
+    }
+}
+
+% Hình 1: Macro-F1
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            fu stream axis,
+            ylabel={Macro-F1},
+            ymin=0.9455, ymax=0.9565,
+            ytick={0.946,0.948,0.950,0.952,0.954,0.956},
+            yticklabels={
+                {0,946},{0,948},{0,950},{0,952},{0,954},{0,956}
+            }
+        ]
+            \addplot[fu reference line]
+                table[x=step,y=fOneFull] {\fuStreamData};
+            \addlegendentry{Retrain từ đầu}
+
+            \addplot[fu full line]
+                table[x=step,y=fOneFull] {\fuStreamData};
+            \addlegendentry{Shard Full (20 vòng)}
+
+            \addplot[fu fixed line]
+                table[x=step,y=fOneFixed] {\fuStreamData};
+            \addlegendentry{Shard Fixed (10 vòng)}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Macro-F1 của ensemble trên tập calibration qua 12 yêu cầu
+    xóa. Đường Shard Full trùng với đường huấn luyện lại từ đầu
+    ở cả 13 điểm.}
+    \label{fig:fu-stream-macro-f1}
+\end{figure}
+
+% Hình 2: FPR
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            fu stream axis,
+            ylabel={FPR (\%)},
+            ymin=6.94, ymax=7.47,
+            ytick={7.0,7.1,7.2,7.3,7.4},
+            yticklabels={{7,0},{7,1},{7,2},{7,3},{7,4}}
+        ]
+            \addplot[fu reference line]
+                table[x=step,y=fprFull] {\fuStreamData};
+            \addlegendentry{Retrain từ đầu}
+
+            \addplot[fu full line]
+                table[x=step,y=fprFull] {\fuStreamData};
+            \addlegendentry{Shard Full (20 vòng)}
+
+            \addplot[fu fixed line]
+                table[x=step,y=fprFixed] {\fuStreamData};
+            \addlegendentry{Shard Fixed (10 vòng)}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Tỷ lệ dương tính giả (FPR) của ensemble trên tập
+    calibration qua 12 yêu cầu xóa. FPR biểu thị tỷ lệ lưu lượng
+    bình thường bị phân loại nhầm thành tấn công.}
+    \label{fig:fu-stream-fpr}
+\end{figure}
+
+% [sửa] thêm câu đối chiếu với bảng 20 yêu cầu
+Sau yêu cầu thứ 12, Shard Full đạt Macro-F1 là $0{,}9551$ và FPR
+là $7{,}21\%$, bằng kết quả huấn luyện lại từ đầu. Tại cùng thời điểm,
+Shard Fixed đạt Macro-F1 là $0{,}9480$ và FPR là $7{,}41\%$.
+Trong thí nghiệm này, phương án 10 vòng có Macro-F1 thấp hơn khoảng
+$0{,}0071$ và FPR cao hơn khoảng $0{,}19$ điểm phần trăm so với
+phương án 20 vòng. Các giá trị của Shard Full nằm trong khoảng tương ứng sau 20 yêu cầu ở Bảng~\ref{tab:fu-f1} và Bảng~\ref{tab:fu-fpr}.
+
+\subsubsection{Chi phí tính toán và độ trễ chờ gom lô}
+Bảng~\ref{tab:fu-cost} thống kê chi phí của toàn bộ chuỗi theo tỷ lệ so với model đơn huấn luyện lại sau từng yêu cầu. Với các chính sách gom lô, chi phí bao gồm xử lý cửa sổ cuối cùng.
+
+% [sửa] cột Utility Stop
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Chi phí dòng--vòng của cả chuỗi so với model đơn huấn luyện lại sau mỗi yêu cầu ($S=4$, \%)}
+    \label{tab:fu-cost}
+    \begin{tabularx}{\textwidth}{@{}l *{5}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Kịch bản & Shard Full & Shard Fixed & Utility Stop & Batch Full 2 & Batch Full 5 \\
+        \midrule
+        Proportional & $35{,}1$ & $17{,}5$ & $22{,}6\pm4{,}4$ & $19{,}6$ & $13{,}3$ \\
+        \addlinespace
+        Spread & $24{,}8$ & $12{,}4$ & $13{,}5\pm2{,}0$ & $24{,}5$ & $12{,}0$ \\
+        \addlinespace
+        Concentrated & $47{,}4$ & $23{,}7$ & $17{,}3\pm9{,}2$ & $18{,}9$ & $8{,}7$ \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}\footnotesize
+    Utility Stop được báo cáo bằng trung bình $\pm$ độ lệch chuẩn trên 10 seed. Bốn chính sách còn lại có cùng chi phí dòng--vòng ở mọi seed. Mốc model đơn tương ứng 100\%.
+    \end{minipage}
+\end{table}
+
+% [sửa] khoảng chi phí Utility Stop và giải thích
+Ở kịch bản Concentrated, tỷ lệ chi phí giảm từ 47,4\% của Shard Full xuống 18,9\% với Batch Full 2 và 8,7\% với Batch Full 5. Ở kịch bản Spread, Batch Full 2 có tỷ lệ chi phí 24,5\%, gần bằng 24,8\% của Shard Full, còn Batch Full 5 có tỷ lệ 12,0\%. Chi phí trung bình của Utility Stop nằm trong khoảng 13,5--22,6\% tùy kịch bản.
+
+Với Utility Stop, số vòng trung bình mà shard bị tác động được huấn luyện lại cho mỗi yêu cầu, trước bước dự phòng, là 12,1 ở Proportional, 8,8 ở Spread và 7,4 ở Concentrated. Ở Concentrated, số vòng này thay đổi mạnh theo seed, nên độ lệch chuẩn của chi phí lớn ($9{,}2$ điểm phần trăm). Ở Proportional, 24 trong 200 lần xử lý kết thúc khi điều kiện dừng vẫn chưa đạt dù mọi shard đã được huấn luyện đủ 20 vòng; với sai số $0{,}005$, điều kiện dừng không phải lúc nào cũng đạt được. Ngoài ra, điều kiện dừng được đo ở ngưỡng mặc định, trong khi chất lượng ở Bảng~\ref{tab:fu-f1} và Bảng~\ref{tab:fu-fpr} dùng ngưỡng Youden. So với Shard Full, Utility Stop có macro-F1 thấp hơn $0{,}0026$ khi gộp 30 chuỗi (khoảng tin cậy 95\%: $[-0{,}0039;\,-0{,}0015]$).
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Độ trễ chờ gom lô theo thời gian mô phỏng của chuỗi}
+    \label{tab:fu-delay}
+    \begin{tabularx}{\textwidth}{@{}l *{2}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Chính sách & Độ trễ trung bình & Độ trễ lớn nhất \\
+        \midrule
+        Shard Full & $0{,}00$ & $0{,}00$ \\
+        Shard Fixed & $0{,}00$ & $0{,}00$ \\
+        Utility Stop & $0{,}00$ & $0{,}00$ \\
+        Batch Full 2 & $1{,}00$ & $1{,}85$ \\
+        Batch Full 5 & $2{,}15$ & $4{,}95$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Độ trễ chờ trung bình của Batch Full 2 và Batch Full 5 lần lượt là 1,00 và 2,15 đơn vị thời gian mô phỏng; độ trễ lớn nhất tương ứng là 1,85 và 4,95. Trong khoảng chờ này, mô hình đang phục vụ vẫn là mô hình trước khi xử lý lô. Các thống kê trùng bit và chất lượng cuối chuỗi ở trên được lấy sau khi phần dữ liệu đang chờ xóa đã được xử lý.

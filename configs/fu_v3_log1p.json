@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "purpose": "Section 4.1 on the log1p pipeline: the shard v3 design (same seeds and streams, S = 4) with the Youden threshold (docs/fu_v3_log1p_plan.md)",
+  "smoke": false,
+  "data_dir": "data/processed/connected_v3_auxfit_log1p_seed42",
+  "numeric_transform": "append_log1p",
+  "train_config": "standard",
+  "seeds": [60042, 60043, 60044, 60045, 60046, 60047, 60048, 60049, 60050, 60051],
+  "families": ["proportional", "spread", "concentrated"],
+  "shards": 4,
+  "policies": ["none", "shard_full", "shard_fixed", "utility_stop", "batch_full_2", "batch_full_5"],
+  "reference_steps": [5, 10, 15, 20],
+  "threshold_rule": "youden",
+  "threads": 2,
+  "measure_payload": true,
+  "paired_run": "results/shard_v3",
+  "analysis": {"bootstrap_resamples": 10000, "bootstrap_seed": 1}
+}

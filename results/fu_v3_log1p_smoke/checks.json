@@ -1,0 +1,46 @@
+{
+ "exactness": [
+  {
+   "policy": "shard_full",
+   "states": 20,
+   "failures": 0,
+   "final_bit_exact": 1,
+   "chains": 1,
+   "batch_matches_shard_full": null
+  },
+  {
+   "policy": "shard_fixed",
+   "states": 20,
+   "failures": 0,
+   "final_bit_exact": 1,
+   "chains": 1,
+   "batch_matches_shard_full": null
+  },
+  {
+   "policy": "utility_stop",
+   "states": 20,
+   "failures": 0,
+   "final_bit_exact": 1,
+   "chains": 1,
+   "batch_matches_shard_full": null
+  },
+  {
+   "policy": "batch_full_2",
+   "states": 8,
+   "failures": 0,
+   "final_bit_exact": 1,
+   "chains": 1,
+   "batch_matches_shard_full": 1
+  },
+  {
+   "policy": "batch_full_5",
+   "states": 4,
+   "failures": 0,
+   "final_bit_exact": 1,
+   "chains": 1,
+   "batch_matches_shard_full": 1
+  }
+ ],
+ "batch_full_2_final_quality_equals_shard_full": true,
+ "batch_full_5_final_quality_equals_shard_full": true
+}

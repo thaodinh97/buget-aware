@@ -1,0 +1,131 @@
+% Sinh bởi scripts/fu_v3_log1p/make_tables.py; nguồn: results/fu_v3_log1p (docs/fu_v3_log1p_plan.md).
+% Dữ liệu log1p, ngưỡng Youden chọn trên validation cho từng trạng thái; chỉ số trên calibration.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Thống kê đối chiếu trạng thái mô hình sau xử lý yêu cầu xóa}
+    \label{tab:fu-exactness}
+    \begin{tabularx}{\textwidth}{@{}l *{3}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Chính sách & Số trạng thái được kiểm tra & Số trạng thái sai lệch dữ liệu & Ensemble cuối trùng bit với retrain \\
+        \midrule
+        Shard Full & 20 & 0 & 1/1 \\
+        Shard Fixed & 20 & 0 & 1/1 \\
+        Utility Stop & 20 & 0 & 1/1 \\
+        Batch Full 2 & 8 & 0 & 1/1 \\
+        Batch Full 5 & 4 & 0 & 1/1 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Macro-F1 trên tập calibration sau yêu cầu thứ 20 ($S=4$)}
+    \label{tab:fu-f1}
+    \begin{tabularx}{\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Kịch bản & Model đơn & Shard Full & Shard Fixed & Utility Stop \\
+        \midrule
+        Spread & $0{,}9463$ & $0{,}9323$ & $0{,}8427$ & $0{,}8397$ \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}\footnotesize
+    Mỗi ô là trung bình $\pm$ độ lệch chuẩn mẫu trên 1 seed; độ lệch chuẩn dùng mẫu số $n-1$. Ngưỡng của từng mô hình được chọn trên validation theo quy tắc Youden.
+    \end{minipage}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{FPR trên tập calibration sau yêu cầu thứ 20 ($S=4$)}
+    \label{tab:fu-fpr}
+    \begin{tabularx}{\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Kịch bản & Model đơn & Shard Full & Shard Fixed & Utility Stop \\
+        \midrule
+        Spread & $0{,}0812$ & $0{,}0842$ & $0{,}0545$ & $0{,}0580$ \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}\footnotesize
+    Mỗi ô là trung bình $\pm$ độ lệch chuẩn mẫu trên 1 seed; độ lệch chuẩn dùng mẫu số $n-1$. Ngưỡng của từng mô hình được chọn trên validation theo quy tắc Youden.
+    \end{minipage}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Chỉ số không phụ thuộc ngưỡng trên tập calibration sau yêu cầu thứ 20 ($S=4$)}
+    \label{tab:fu-threshold-free}
+    \begin{tabularx}{\textwidth}{@{}l l *{3}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Kịch bản & Mô hình & ROC-AUC & AP (normal) & FPR tại recall 0,95 \\
+        \midrule
+        Spread & Model đơn & $0{,}9706$ & $0{,}9314$ & $0{,}0575$ \\
+         & Shard Full & $0{,}9709$ & $0{,}9290$ & $0{,}0821$ \\
+         & Shard Fixed & $0{,}9587$ & $0{,}8869$ & $0{,}1688$ \\
+         & Utility Stop & $0{,}9639$ & $0{,}9030$ & $0{,}1451$ \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}\footnotesize
+    Trung bình trên 1 seed. AP (normal) coi lớp normal là lớp dương. FPR tại recall 0,95 dùng ngưỡng lớn nhất còn đạt recall attack 0,95 trên calibration, chỉ để mô tả đường ROC, không phải ngưỡng vận hành.
+    \end{minipage}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Chi phí dòng--vòng của cả chuỗi so với model đơn huấn luyện lại sau mỗi yêu cầu ($S=4$, \%)}
+    \label{tab:fu-cost}
+    \begin{tabularx}{\textwidth}{@{}l *{5}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Kịch bản & Shard Full & Shard Fixed & Utility Stop & Batch Full 2 & Batch Full 5 \\
+        \midrule
+        Spread & $24{,}8$ & $16{,}5$ & $14{,}1$ & $24{,}5$ & $12{,}0$ \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}\footnotesize
+    Utility Stop được báo cáo bằng trung bình $\pm$ độ lệch chuẩn trên 1 seed. Bốn chính sách còn lại có cùng chi phí dòng--vòng ở mọi seed. Mốc model đơn tương ứng 100\%.
+    \end{minipage}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \setstretch{1.0}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Độ trễ chờ gom lô theo thời gian mô phỏng của chuỗi}
+    \label{tab:fu-delay}
+    \begin{tabularx}{\textwidth}{@{}l *{2}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Chính sách & Độ trễ trung bình & Độ trễ lớn nhất \\
+        \midrule
+        Shard Full & $0{,}00$ & $0{,}00$ \\
+        Shard Fixed & $0{,}00$ & $0{,}00$ \\
+        Utility Stop & $0{,}00$ & $0{,}00$ \\
+        Batch Full 2 & $1{,}00$ & $1{,}85$ \\
+        Batch Full 5 & $2{,}15$ & $4{,}95$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

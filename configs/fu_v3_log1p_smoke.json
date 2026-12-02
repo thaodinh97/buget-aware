@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "purpose": "Smoke of the section 4.1 log1p pipeline (docs/fu_v3_log1p_plan.md). Not evidence: short training, one seed, one family.",
+  "smoke": true,
+  "data_dir": "data/processed/connected_v3_auxfit_log1p_seed42",
+  "numeric_transform": "append_log1p",
+  "train_config": "smoke",
+  "seeds": [7],
+  "families": ["spread"],
+  "shards": 4,
+  "policies": ["none", "shard_full", "shard_fixed", "utility_stop", "batch_full_2", "batch_full_5"],
+  "reference_steps": [5, 10, 15, 20],
+  "threshold_rule": "youden",
+  "threads": 2,
+  "measure_payload": true,
+  "paired_run": "results/shard_v3",
+  "analysis": {"bootstrap_resamples": 1000, "bootstrap_seed": 1}
+}

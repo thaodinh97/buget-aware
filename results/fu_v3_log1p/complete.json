@@ -1,0 +1,22 @@
+{
+ "families": [
+  "proportional",
+  "spread",
+  "concentrated"
+ ],
+ "seeds": [
+  60042,
+  60043,
+  60044,
+  60045,
+  60046,
+  60047,
+  60048,
+  60049,
+  60050,
+  60051
+ ],
+ "source_hashes_unchanged": true,
+ "started_local": "2026-11-29T19:29:50",
+ "ended_local": "2026-11-29T20:57:27"
+}

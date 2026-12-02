@@ -1,0 +1,6 @@
+family,S,model_shards,seed,policy,bit_exact,shards_checked,included_equals_active,structure_ok_end,exact,exactness_scope,batch_matches_shard_full
+spread,4,4,60043,shard_full,True,4,True,True,True,unconditional,
+spread,4,4,60043,shard_fixed,True,4,True,True,True,unconditional,
+spread,4,4,60043,utility_stop,True,4,True,True,True,conditional_on_round_count,
+spread,4,4,60043,batch_full_2,True,4,True,True,True,unconditional,True
+spread,4,4,60043,batch_full_5,True,4,True,True,True,unconditional,True
