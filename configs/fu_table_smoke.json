@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "purpose": "Smoke of the FU table pipeline (docs/fu_table_plan.md). Not evidence: checks the pipeline and the timing only.",
+  "smoke": true,
+  "data_dir": "data/processed/connected_v3_auxfit_log1p_seed42",
+  "numeric_transform": "append_log1p",
+  "eval_splits": ["calibration", "test"],
+  "seeds": [7],
+  "families": ["spread"],
+  "requests": 3,
+  "stream_seed_base": 86900,
+  "shards": 4,
+  "threads": 2,
+  "train_config": "standard",
+  "threshold_rule": "youden",
+  "measure_payload": true,
+  "calibration_max_round_seconds": 60.0,
+  "fifo_loads": [0.2, 1.0],
+  "analysis": {"bootstrap_resamples": 1000, "bootstrap_seed": 1, "latency_quantile": 0.95}
+}

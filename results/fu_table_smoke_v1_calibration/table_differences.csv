@@ -1,0 +1,33 @@
+model,against,quantity,label,mean,lo,hi
+original,retrain,macro_f1,Δ macro-F1,0.00024282577837198005,0.00024282577837198005,0.00024282577837198005
+original,retrain,fpr,Δ FPR,-0.0009274287039183066,-0.0009274287039183066,-0.0009274287039183066
+original,retrain,recall_attack,Δ recall attack,-6.786562606042601e-05,-6.786562606042601e-05,-6.786562606042601e-05
+original,retrain,roc_auc,Δ ROC-AUC,0.0005228155092703579,0.0005228155092703579,0.0005228155092703579
+original,retrain,agree_eval,Trùng dự đoán (eval),0.999107517849643,0.999107517849643,0.999107517849643
+original,retrain,mae_prob_forget,MAE P(attack) trên F,0.0010845843752128,0.0010845843752128,0.0010845843752128
+shard_full,retrain,macro_f1,Δ macro-F1,0.0,0.0,0.0
+shard_full,retrain,fpr,Δ FPR,0.0,0.0,0.0
+shard_full,retrain,recall_attack,Δ recall attack,0.0,0.0,0.0
+shard_full,retrain,roc_auc,Δ ROC-AUC,0.0,0.0,0.0
+shard_full,retrain,agree_eval,Trùng dự đoán (eval),1.0,1.0,1.0
+shard_full,retrain,mae_prob_forget,MAE P(attack) trên F,0.0,0.0,0.0
+shard_fixed,retrain,macro_f1,Δ macro-F1,-0.0004112610613775658,-0.0004112610613775658,-0.0004112610613775658
+shard_fixed,retrain,fpr,Δ FPR,0.003941571991653195,0.003941571991653195,0.003941571991653195
+shard_fixed,retrain,recall_attack,Δ recall attack,0.0008822531387852051,0.0008822531387852051,0.0008822531387852051
+shard_fixed,retrain,roc_auc,Δ ROC-AUC,0.00020389584569691088,0.00020389584569691088,0.00020389584569691088
+shard_fixed,retrain,agree_eval,Trùng dự đoán (eval),0.997060058798824,0.997060058798824,0.997060058798824
+shard_fixed,retrain,mae_prob_forget,MAE P(attack) trên F,0.0015434993560698,0.0015434993560698,0.0015434993560698
+original_single,retrain_single,macro_f1,Δ macro-F1,-0.002067351738245793,-0.002067351738245793,-0.002067351738245793
+original_single,retrain_single,fpr,Δ FPR,-0.008346858335265397,-0.008346858335265397,-0.008346858335265397
+original_single,retrain_single,recall_attack,Δ recall attack,-0.004682728198167618,-0.004682728198167618,-0.004682728198167618
+original_single,retrain_single,roc_auc,Δ ROC-AUC,0.0007153191191061614,0.0007153191191061614,0.0007153191191061614
+original_single,retrain_single,agree_eval,Trùng dự đoán (eval),0.992387652246955,0.992387652246955,0.992387652246955
+original_single,retrain_single,mae_prob_forget,MAE P(attack) trên F,0.001903949714009,0.001903949714009,0.001903949714009
+retrain_single,retrain,macro_f1,Δ macro-F1,0.0009143067014517614,0.0009143067014517614,0.0009143067014517614
+retrain_single,retrain,fpr,Δ FPR,-0.006492000927428708,-0.006492000927428708,-0.006492000927428708
+retrain_single,retrain,recall_attack,Δ recall attack,-0.001221581269087224,-0.001221581269087224,-0.001221581269087224
+retrain_single,retrain,roc_auc,Δ ROC-AUC,0.001075700856565609,0.001075700856565609,0.001075700856565609
+shard_full,retrain,speedup_seconds,"Retrain / unlearn, thời gian",3.96545379250789,3.96545379250789,3.96545379250789
+shard_full,retrain,speedup_rows_x_rounds,"Retrain / unlearn, dòng × vòng",4.101191264860698,4.101191264860698,4.101191264860698
+shard_fixed,retrain,speedup_seconds,"Retrain / unlearn, thời gian",8.078985832801214,8.078985832801214,8.078985832801214
+shard_fixed,retrain,speedup_rows_x_rounds,"Retrain / unlearn, dòng × vòng",8.202382529721396,8.202382529721396,8.202382529721396

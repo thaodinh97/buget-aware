@@ -1,0 +1,9 @@
+{
+  "process": {
+    "platform": "win32",
+    "applied": true,
+    "power_throttling_off": true,
+    "priority_above_normal": true
+  },
+  "started_local": "2026-11-22T19:00:48"
+}

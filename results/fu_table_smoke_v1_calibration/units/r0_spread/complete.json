@@ -1,0 +1,55 @@
+{
+  "seed": 7,
+  "repeat": 0,
+  "family": "spread",
+  "reference_full_seconds": 7.955897399937385,
+  "fit_seconds": 18.789995300001465,
+  "single_fit_seconds": 16.976358800005983,
+  "forget_rows": 1827,
+  "requests": [
+    {
+      "step": 1,
+      "time": 0.13624159335579586,
+      "client": 3,
+      "shard": 0,
+      "requested": 6,
+      "rows": 6,
+      "kind": "sample",
+      "f_sha256": "72945b84c787169e4e214b928801a932838c3ecf5499775c8339e016a3425372"
+    },
+    {
+      "step": 2,
+      "time": 0.2667227796647497,
+      "client": 8,
+      "shard": 1,
+      "requested": 738,
+      "rows": 528,
+      "kind": "sample",
+      "f_sha256": "b93b6ca3b3d91b81b9ec95c5fb843cafc9f23b48e604d58dcac7930d2ac4378d"
+    },
+    {
+      "step": 3,
+      "time": 0.4455236552742473,
+      "client": 10,
+      "shard": 2,
+      "requested": 1293,
+      "rows": 1293,
+      "kind": "sample",
+      "f_sha256": "c8768efad5a05a4da89c6a5ab112f1fff83682fe5202f75bdbe0501bc3fb0682"
+    }
+  ],
+  "stream_config": {
+    "K": 3,
+    "cap": 0.5,
+    "size_median": 200,
+    "size_sigma": 1.5,
+    "rate": 1.0,
+    "zipf_s": 1.0,
+    "seed_size": 86900,
+    "seed_time": 86901,
+    "seed_choice": 86902,
+    "seed_rank": 86903,
+    "seed_rows": 86904
+  },
+  "order_offset": 0
+}

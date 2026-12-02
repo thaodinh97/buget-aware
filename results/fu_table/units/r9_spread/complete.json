@@ -1,0 +1,145 @@
+{
+  "seed": 76051,
+  "repeat": 9,
+  "family": "spread",
+  "reference_full_seconds": 8.461811600034707,
+  "fit_seconds": 17.419528799990076,
+  "single_fit_seconds": 17.776321299999836,
+  "forget_rows": 5524,
+  "requests": [
+    {
+      "step": 1,
+      "time": 0.13624159335579586,
+      "client": 3,
+      "shard": 0,
+      "requested": 6,
+      "rows": 6,
+      "kind": "sample",
+      "f_sha256": "72945b84c787169e4e214b928801a932838c3ecf5499775c8339e016a3425372"
+    },
+    {
+      "step": 2,
+      "time": 0.2667227796647497,
+      "client": 8,
+      "shard": 1,
+      "requested": 738,
+      "rows": 528,
+      "kind": "sample",
+      "f_sha256": "b93b6ca3b3d91b81b9ec95c5fb843cafc9f23b48e604d58dcac7930d2ac4378d"
+    },
+    {
+      "step": 3,
+      "time": 0.4455236552742473,
+      "client": 10,
+      "shard": 2,
+      "requested": 1293,
+      "rows": 1293,
+      "kind": "sample",
+      "f_sha256": "c8768efad5a05a4da89c6a5ab112f1fff83682fe5202f75bdbe0501bc3fb0682"
+    },
+    {
+      "step": 4,
+      "time": 3.9875572510643176,
+      "client": 19,
+      "shard": 3,
+      "requested": 132,
+      "rows": 132,
+      "kind": "sample",
+      "f_sha256": "fe8e7334d3467a84d7c781f4d99a42de8bf30e5df688fc169bd3825fd5e77ac8"
+    },
+    {
+      "step": 5,
+      "time": 6.268140736891038,
+      "client": 17,
+      "shard": 0,
+      "requested": 2110,
+      "rows": 2110,
+      "kind": "sample",
+      "f_sha256": "4ee13932dcf6d806b1d5448eee4ff389ae508f9de0d3d97d5c64cc65b4397a27"
+    },
+    {
+      "step": 6,
+      "time": 6.27554177786618,
+      "client": 2,
+      "shard": 1,
+      "requested": 25,
+      "rows": 25,
+      "kind": "sample",
+      "f_sha256": "9c95618e8834dd321c58762733c007b58e4c3a88b849befbbfa107f25b9393a1"
+    },
+    {
+      "step": 7,
+      "time": 7.3171494075167125,
+      "client": 12,
+      "shard": 2,
+      "requested": 33,
+      "rows": 33,
+      "kind": "sample",
+      "f_sha256": "23f8d48157257ccc596145540cdeca7a6db10ea9245fa43891f708dc1072ee12"
+    },
+    {
+      "step": 8,
+      "time": 8.397794295090533,
+      "client": 11,
+      "shard": 3,
+      "requested": 170,
+      "rows": 170,
+      "kind": "sample",
+      "f_sha256": "9fd29b91bc9e158b42323968cf24d34ee5c92531284085f567fa345beadd3928"
+    },
+    {
+      "step": 9,
+      "time": 8.57431653564782,
+      "client": 14,
+      "shard": 0,
+      "requested": 731,
+      "rows": 407,
+      "kind": "sample",
+      "f_sha256": "7b874e8012b7b7fb6101287d37e49f185c79ac1935edcd6e659348ece6cf08c3"
+    },
+    {
+      "step": 10,
+      "time": 9.664920972401713,
+      "client": 2,
+      "shard": 1,
+      "requested": 744,
+      "rows": 744,
+      "kind": "sample",
+      "f_sha256": "ea5e8fa531a03d69cdc6ba89b2cabd218c1a1864425bf961669dddff1dc2f0bf"
+    },
+    {
+      "step": 11,
+      "time": 10.202376092442158,
+      "client": 12,
+      "shard": 2,
+      "requested": 64,
+      "rows": 64,
+      "kind": "sample",
+      "f_sha256": "ce1ade8232c5840478bcbbbea2e97d19052a6031551a031b8ff2146e98e2e124"
+    },
+    {
+      "step": 12,
+      "time": 10.856925050479234,
+      "client": 13,
+      "shard": 3,
+      "requested": 12,
+      "rows": 12,
+      "kind": "sample",
+      "f_sha256": "e145629a611c805eef14d8df940bc8a375a87f7a621b7311eef5fcd3eb000a8b"
+    }
+  ],
+  "stream_config": {
+    "K": 12,
+    "cap": 0.5,
+    "size_median": 200,
+    "size_sigma": 1.5,
+    "rate": 1.0,
+    "zipf_s": 1.0,
+    "seed_size": 86900,
+    "seed_time": 86901,
+    "seed_choice": 86902,
+    "seed_rank": 86903,
+    "seed_rows": 86904
+  },
+  "order_offset": 0
+}

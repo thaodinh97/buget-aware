@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "purpose": "FU table: sharded exact unlearning vs retraining from scratch vs the original model (docs/fu_table_plan.md)",
+  "smoke": false,
+  "data_dir": "data/processed/connected_v3_auxfit_log1p_seed42",
+  "numeric_transform": "append_log1p",
+  "eval_splits": ["calibration", "test"],
+  "seeds": [76042, 76043, 76044, 76045, 76046, 76047, 76048, 76049, 76050, 76051],
+  "families": ["spread", "proportional"],
+  "requests": 12,
+  "stream_seed_base": 86000,
+  "shards": 4,
+  "threads": 2,
+  "train_config": "standard",
+  "threshold_rule": "youden",
+  "measure_payload": true,
+  "calibration_max_round_seconds": 60.0,
+  "fifo_loads": [0.2, 1.0],
+  "analysis": {"bootstrap_resamples": 10000, "bootstrap_seed": 1, "latency_quantile": 0.95}
+}

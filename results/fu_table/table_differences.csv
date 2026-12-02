@@ -1,0 +1,45 @@
+model,against,split,quantity,label,mean,lo,hi
+original,retrain,calibration,macro_f1,Δ macro-F1,-0.0006708319218860503,-0.002241513881694964,0.0005976022178489374
+original,retrain,calibration,fpr,Δ FPR,0.0006260143751449225,-0.0018319615117087904,0.0030952932993276285
+original,retrain,calibration,recall_attack,Δ recall attack,-0.00042416016287745716,-0.002361808618934451,0.001174075330844949
+original,retrain,calibration,roc_auc,Δ ROC-AUC,0.00015856292923960847,-0.000335189593790554,0.000648279410476869
+shard_full,retrain,calibration,macro_f1,Δ macro-F1,0.0,0.0,0.0
+shard_full,retrain,calibration,fpr,Δ FPR,0.0,0.0,0.0
+shard_full,retrain,calibration,recall_attack,Δ recall attack,0.0,0.0,0.0
+shard_full,retrain,calibration,roc_auc,Δ ROC-AUC,0.0,0.0,0.0
+shard_fixed,retrain,calibration,macro_f1,Δ macro-F1,-0.0070856753689614695,-0.008740624211816926,-0.005628323455553881
+shard_fixed,retrain,calibration,fpr,Δ FPR,0.0019476002782286132,-0.000788314398330619,0.004776257825179679
+shard_fixed,retrain,calibration,recall_attack,Δ recall attack,-0.006158805564981334,-0.008395062775704159,-0.004000678656260603
+shard_fixed,retrain,calibration,roc_auc,Δ ROC-AUC,-0.0030657993671487083,-0.003786085654507935,-0.0023217346984295453
+original_single,retrain_single,calibration,macro_f1,Δ macro-F1,0.0012499825016860145,-0.0014284309675093641,0.003944533362966334
+original_single,retrain_single,calibration,fpr,Δ FPR,0.00031300718757246507,-0.0034430790632969887,0.0037792719684674346
+original_single,retrain_single,calibration,recall_attack,Δ recall attack,0.0013165931455717873,-0.0016391245334238058,0.0043230403800475275
+original_single,retrain_single,calibration,roc_auc,Δ ROC-AUC,0.0003600391049510598,-0.00021499772902702717,0.000888900720834323
+retrain_single,retrain,calibration,macro_f1,Δ macro-F1,0.0006350444058311922,-0.0015351472029576784,0.0030076297098579744
+retrain_single,retrain,calibration,fpr,Δ FPR,-0.009749594249942031,-0.01367957338279619,-0.0056225365175052175
+retrain_single,retrain,calibration,recall_attack,Δ recall attack,-0.0025687139463861307,-0.005317356633864953,0.0004854088903970283
+retrain_single,retrain,calibration,roc_auc,Δ ROC-AUC,0.001566917466319534,0.001062995484567746,0.0021350615943890234
+original,retrain,test,macro_f1,Δ macro-F1,-0.0009371036380642517,-0.002088307458875114,4.961196872803376e-05
+original,retrain,test,fpr,Δ FPR,0.001715322447633174,-0.0005030512947385824,0.003991423387761824
+original,retrain,test,recall_attack,Δ recall attack,-0.00031988626266219453,-0.0015861582548427125,0.0007353496534565439
+original,retrain,test,roc_auc,Δ ROC-AUC,-9.516857399882172e-05,-0.00048792575109035343,0.0003066267194648906
+shard_full,retrain,test,macro_f1,Δ macro-F1,0.0,0.0,0.0
+shard_full,retrain,test,fpr,Δ FPR,0.0,0.0,0.0
+shard_full,retrain,test,recall_attack,Δ recall attack,0.0,0.0,0.0
+shard_full,retrain,test,roc_auc,Δ ROC-AUC,0.0,0.0,0.0
+shard_fixed,retrain,test,macro_f1,Δ macro-F1,-0.006142899737529506,-0.007198027236964049,-0.005120237169348664
+shard_fixed,retrain,test,fpr,Δ FPR,0.0023585683654956187,-0.0002721425037110503,0.00507999340260596
+shard_fixed,retrain,test,recall_attack,Δ recall attack,-0.0047538652923404924,-0.00629553936378174,-0.003216634085658426
+shard_fixed,retrain,test,roc_auc,Δ ROC-AUC,-0.002182006992745228,-0.002666295024656798,-0.0016849165644580249
+original_single,retrain_single,test,macro_f1,Δ macro-F1,0.0006919041442749851,-0.0010834981101751017,0.0025732327983969956
+original_single,retrain_single,test,fpr,Δ FPR,0.0012205178954313115,-0.00205364506020121,0.004098631040738917
+original_single,retrain_single,test,recall_attack,Δ recall attack,0.0009752088146436522,-0.0010996645637107003,0.0030700750844144015
+original_single,retrain_single,test,roc_auc,Δ ROC-AUC,0.0001935540664032065,-0.00023667421503019258,0.0005934437250026917
+retrain_single,retrain,test,macro_f1,Δ macro-F1,0.0015077304796940194,3.4696840164917836e-05,0.003113891563284993
+retrain_single,retrain,test,fpr,Δ FPR,-0.011842322282698345,-0.015561603166749146,-0.008015627577107052
+retrain_single,retrain,test,recall_attack,Δ recall attack,-0.0021259107872756257,-0.004016349742313802,-6.608761329303773e-06
+retrain_single,retrain,test,roc_auc,Δ ROC-AUC,0.0008674960908212515,0.0005967873920086471,0.001161636014490397
+shard_full,retrain,,speedup_seconds,"Retrain / unlearn, thời gian",3.4019828981954134,3.1221031085543887,3.6742840309473106
+shard_full,retrain,,speedup_rows_x_rounds,"Retrain / unlearn, dòng × vòng",3.390544680072486,3.098915945498943,3.676849768606914
+shard_fixed,retrain,,speedup_seconds,"Retrain / unlearn, thời gian",6.73893226281196,6.18805759702557,7.280843905416395
+shard_fixed,retrain,,speedup_rows_x_rounds,"Retrain / unlearn, dòng × vòng",6.781089360144972,6.197831890997886,7.353699537213828

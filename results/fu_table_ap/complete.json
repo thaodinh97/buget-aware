@@ -1,0 +1,8 @@
+{
+  "units": 20,
+  "run": "results/fu_table",
+  "max_reproduction_gap": 8.881784197001252e-16,
+  "tolerance": 1e-09,
+  "weights_hash_checked": true,
+  "ended_local": "2026-11-29T18:00:42"
+}

@@ -1,0 +1,73 @@
+model,quantity,label,digits,mean,lo,hi
+original,bit_exact_vs_reference,Trùng bit với retrain,3,0.0,0.0,0.0
+original,bit_exact_own_schedule,Trùng bit với retrain cùng số vòng,3,,,
+original,agree_eval,Trùng dự đoán với retrain (eval),4,0.999107517849643,0.999107517849643,0.999107517849643
+original,agree_forget,Trùng dự đoán với retrain (F),4,1.0,1.0,1.0
+original,mae_prob_forget,MAE P(attack) trên F so với retrain,4,0.0010845843752128,0.0010845843752128,0.0010845843752128
+original,macro_f1,Macro-F1,4,0.955051324291046,0.955051324291046,0.955051324291046
+original,fpr,FPR,4,0.0670067238581034,0.0670067238581034,0.0670067238581034
+original,recall_attack,Recall attack,4,0.9788259246691552,0.9788259246691552,0.9788259246691552
+original,roc_auc,ROC-AUC,4,0.9832389526979104,0.9832389526979104,0.9832389526979104
+retrain,bit_exact_vs_reference,Trùng bit với retrain,3,1.0,1.0,1.0
+retrain,bit_exact_own_schedule,Trùng bit với retrain cùng số vòng,3,,,
+retrain,agree_eval,Trùng dự đoán với retrain (eval),4,1.0,1.0,1.0
+retrain,agree_forget,Trùng dự đoán với retrain (F),4,1.0,1.0,1.0
+retrain,mae_prob_forget,MAE P(attack) trên F so với retrain,4,0.0,0.0,0.0
+retrain,macro_f1,Macro-F1,4,0.954808498512674,0.954808498512674,0.954808498512674
+retrain,fpr,FPR,4,0.0679341525620217,0.0679341525620217,0.0679341525620217
+retrain,recall_attack,Recall attack,4,0.9788937902952156,0.9788937902952156,0.9788937902952156
+retrain,roc_auc,ROC-AUC,4,0.98271613718864,0.98271613718864,0.98271613718864
+shard_full,bit_exact_vs_reference,Trùng bit với retrain,3,1.0,1.0,1.0
+shard_full,bit_exact_own_schedule,Trùng bit với retrain cùng số vòng,3,1.0,1.0,1.0
+shard_full,agree_eval,Trùng dự đoán với retrain (eval),4,1.0,1.0,1.0
+shard_full,agree_forget,Trùng dự đoán với retrain (F),4,1.0,1.0,1.0
+shard_full,mae_prob_forget,MAE P(attack) trên F so với retrain,4,0.0,0.0,0.0
+shard_full,macro_f1,Macro-F1,4,0.954808498512674,0.954808498512674,0.954808498512674
+shard_full,fpr,FPR,4,0.0679341525620217,0.0679341525620217,0.0679341525620217
+shard_full,recall_attack,Recall attack,4,0.9788937902952156,0.9788937902952156,0.9788937902952156
+shard_full,roc_auc,ROC-AUC,4,0.98271613718864,0.98271613718864,0.98271613718864
+shard_fixed,bit_exact_vs_reference,Trùng bit với retrain,3,0.0,0.0,0.0
+shard_fixed,bit_exact_own_schedule,Trùng bit với retrain cùng số vòng,3,1.0,1.0,1.0
+shard_fixed,agree_eval,Trùng dự đoán với retrain (eval),4,0.997060058798824,0.997060058798824,0.997060058798824
+shard_fixed,agree_forget,Trùng dự đoán với retrain (F),4,0.9989053092501368,0.9989053092501368,0.9989053092501368
+shard_fixed,mae_prob_forget,MAE P(attack) trên F so với retrain,4,0.0015434993560698,0.0015434993560698,0.0015434993560698
+shard_fixed,macro_f1,Macro-F1,4,0.9543972374512965,0.9543972374512965,0.9543972374512965
+shard_fixed,fpr,FPR,4,0.0718757245536749,0.0718757245536749,0.0718757245536749
+shard_fixed,recall_attack,Recall attack,4,0.9797760434340008,0.9797760434340008,0.9797760434340008
+shard_fixed,roc_auc,ROC-AUC,4,0.982920033034337,0.982920033034337,0.982920033034337
+original_single,bit_exact_vs_reference,Trùng bit với retrain,3,0.0,0.0,0.0
+original_single,bit_exact_own_schedule,Trùng bit với retrain cùng số vòng,3,,,
+original_single,agree_eval,Trùng dự đoán với retrain (eval),4,0.992387652246955,0.992387652246955,0.992387652246955
+original_single,agree_forget,Trùng dự đoán với retrain (F),4,0.9994526546250684,0.9994526546250684,0.9994526546250684
+original_single,mae_prob_forget,MAE P(attack) trên F so với retrain,4,0.001903949714009,0.001903949714009,0.001903949714009
+original_single,macro_f1,Macro-F1,4,0.95365545347588,0.95365545347588,0.95365545347588
+original_single,fpr,FPR,4,0.0530952932993276,0.0530952932993276,0.0530952932993276
+original_single,recall_attack,Recall attack,4,0.9729894808279608,0.9729894808279608,0.9729894808279608
+original_single,roc_auc,ROC-AUC,4,0.9845071571643118,0.9845071571643118,0.9845071571643118
+retrain_single,bit_exact_vs_reference,Trùng bit với retrain,3,1.0,1.0,1.0
+retrain_single,bit_exact_own_schedule,Trùng bit với retrain cùng số vòng,3,,,
+retrain_single,agree_eval,Trùng dự đoán với retrain (eval),4,1.0,1.0,1.0
+retrain_single,agree_forget,Trùng dự đoán với retrain (F),4,1.0,1.0,1.0
+retrain_single,mae_prob_forget,MAE P(attack) trên F so với retrain,4,0.0,0.0,0.0
+retrain_single,macro_f1,Macro-F1,4,0.9557228052141258,0.9557228052141258,0.9557228052141258
+retrain_single,fpr,FPR,4,0.061442151634593,0.061442151634593,0.061442151634593
+retrain_single,recall_attack,Recall attack,4,0.9776722090261284,0.9776722090261284,0.9776722090261284
+retrain_single,roc_auc,ROC-AUC,4,0.9837918380452056,0.9837918380452056,0.9837918380452056
+shard_full,seconds_mean,Thời gian xử lý / yêu cầu (s),2,4.232622833325877,4.232622833325877,4.232622833325877
+shard_full,rows_x_rounds_mean,Dòng × vòng / yêu cầu,0,553473.3333333334,553473.3333333334,553473.3333333334
+shard_full,seconds_q,p95 thời gian xử lý (s),2,7.5575326499936635,7.5575326499936635,7.5575326499936635
+shard_full,fifo_q_load0.2,"p95 độ trễ FIFO, tải 0.2 F (s)",2,11.427665397952865,11.427665397952865,11.427665397952865
+shard_full,fifo_q_load1,"p95 độ trễ FIFO, tải 1 F (s)",2,9.57297402985089,9.57297402985089,9.57297402985089
+shard_fixed,seconds_mean,Thời gian xử lý / yêu cầu (s),2,2.0775219333251393,2.0775219333251393,2.0775219333251393
+shard_fixed,rows_x_rounds_mean,Dòng × vòng / yêu cầu,0,276736.6666666667,276736.6666666667,276736.6666666667
+shard_fixed,seconds_q,p95 thời gian xử lý (s),2,3.8191332699847407,3.8191332699847407,3.8191332699847407
+shard_fixed,fifo_q_load0.2,"p95 độ trễ FIFO, tải 0.2 F (s)",2,5.359239727951558,5.359239727951558,5.359239727951558
+shard_fixed,fifo_q_load1,"p95 độ trễ FIFO, tải 1 F (s)",2,3.8191332699847407,3.8191332699847407,3.8191332699847407
+retrain,seconds_mean,Thời gian xử lý / yêu cầu (s),2,16.78427026666759,16.78427026666759,16.78427026666759
+retrain,rows_x_rounds_mean,Dòng × vòng / yêu cầu,0,2269900.0,2269900.0,2269900.0
+retrain,seconds_q,p95 thời gian xử lý (s),2,17.191065339995838,17.191065339995838,17.191065339995838
+retrain,fifo_q_load0.2,"p95 độ trễ FIFO, tải 0.2 F (s)",2,48.23519613797709,48.23519613797709,48.23519613797709
+retrain,fifo_q_load1,"p95 độ trễ FIFO, tải 1 F (s)",2,46.38050476987512,46.38050476987512,46.38050476987512
+retrain_single,seconds_mean,Thời gian xử lý / yêu cầu (s),2,16.180471800005762,16.180471800005762,16.180471800005762
+retrain_single,rows_x_rounds_mean,Dòng × vòng / yêu cầu,0,2249140.0,2249140.0,2249140.0
+retrain_single,seconds_q,p95 thời gian xử lý (s),2,16.180471800005762,16.180471800005762,16.180471800005762
