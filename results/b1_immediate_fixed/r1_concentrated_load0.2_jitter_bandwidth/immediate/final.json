@@ -1,0 +1,70 @@
+{
+  "summary": {
+    "requests": 12,
+    "events": 3,
+    "deadline_misses": 8,
+    "deadline_success_rate": 0.3333333333333333,
+    "joint_success_requests": 3,
+    "latency_mean_seconds": 13.568772281865721,
+    "latency_p95_seconds": 18.08507954728594,
+    "latency_max_seconds": 18.57121486551474,
+    "waiting_mean_seconds": 4.209864390201543,
+    "service_seconds": 27.271036499994807,
+    "round_seconds": 26.74688050000259,
+    "lateness_total_seconds": 23.127453294085292,
+    "round_over_budget_events": 1,
+    "forced_over_budget_events": 1,
+    "service_over_budget_events": 1,
+    "round_overrun_seconds": 1.9589680250010133,
+    "within_budget_requests": 11,
+    "full_requests": 12,
+    "rows_x_rounds": 3216740,
+    "makespan_seconds": 28.08638140000039,
+    "predictor": "immediate",
+    "kind": "baseline",
+    "exact_all_events": true,
+    "bit_exact": true,
+    "alive_rows": 107681,
+    "threshold_final": 4.424494728446007,
+    "threshold_seconds_total": 0.07672639999509556,
+    "plan_seconds_total": 0.002316000001883367,
+    "sync_seconds_total": 0.00033540000003995374,
+    "validation_macro_f1": 0.9669343123237241,
+    "validation_fpr": 0.04521306657624053,
+    "validation_recall_attack": 0.9793145406611236,
+    "validation_macro_f1_default_threshold": 0.9627933477236776,
+    "validation_fpr_default_threshold": 0.059003051881993895,
+    "validation_recall_attack_default_threshold": 0.9805820320421821,
+    "calibration_macro_f1": 0.954198559861175,
+    "calibration_fpr": 0.07141201020171574,
+    "calibration_recall_attack": 0.9794367153036987,
+    "calibration_macro_f1_default_threshold": 0.9521312387321577,
+    "calibration_fpr_default_threshold": 0.08416415488059355,
+    "calibration_recall_attack_default_threshold": 0.9816084153376314
+  },
+  "verify_bit_exact": {
+    "bit_exact": true,
+    "shards_checked": 4,
+    "per_shard": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "included_equals_active": true,
+    "exact": true,
+    "structure_ok": true
+  },
+  "weights_sha256": {
+    "0": "c4c49691649e3bce44dc31e1ee75c6db60bc84df8983a644ffa3ce865693245c",
+    "1": "4526032892e9e123b17dc87262ced14aed8ab938af5cb0fcab52c1a3be9c48b8",
+    "2": "4a0198cdf7673183c4ece1cb26fc6e9040f87e9b82fac68a2845a8ff4c2d5e5e",
+    "3": "ac23b18a978c2f05e8c393bba0dc6b2587873809916c408808f60d2b7a866e03"
+  },
+  "shard_rounds": {
+    "0": 20,
+    "1": 20,
+    "2": 20,
+    "3": 20
+  }
+}

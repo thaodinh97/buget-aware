@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "purpose": "B1: immediate_fixed (always shard_fixed, no forecast in the decision) vs edf, dt_queue and immediate in the same blocks; docs/b1_immediate_fixed_plan.md",
+  "data_dir": "data/processed/connected_v3_auxfit_log1p_seed42",
+  "numeric_transform": "append_log1p",
+  "seeds": [
+    78042,
+    78043,
+    78044
+  ],
+  "families": [
+    "spread",
+    "proportional",
+    "concentrated"
+  ],
+  "loads": [
+    0.2,
+    0.5,
+    1.0
+  ],
+  "environments": [
+    "none",
+    "gradual_clients",
+    "jitter_bandwidth"
+  ],
+  "arms": [
+    "dt_queue",
+    "edf",
+    "immediate",
+    "immediate_fixed"
+  ],
+  "threshold_rule": "youden",
+  "window_scale": 0.5,
+  "alpha": 0.3,
+  "margin_q": 0.9,
+  "margin_window": 10,
+  "expert_loss_alpha": 0.3,
+  "expert_eta": 3.0,
+  "expert_floor": 0.1,
+  "requests": 12,
+  "stream_seed_base": 88000,
+  "shards": 4,
+  "threads": 2,
+  "train_config": "standard",
+  "budget_scale": 0.75,
+  "deadline_scale": 1.5,
+  "service_padding_seconds": 0.05,
+  "stress_seed": 98000,
+  "slow_factor_max": 4.0,
+  "bandwidth_mbps_range": [
+    5.0,
+    20.0
+  ],
+  "noise_bucket_seconds": 1.0,
+  "calibration_max_round_seconds": 60.0,
+  "b1": {
+    "reference": "immediate_fixed",
+    "comparators": [
+      "edf",
+      "dt_queue"
+    ],
+    "descriptive_pairs": [
+      [
+        "dt_queue",
+        "edf"
+      ],
+      [
+        "edf",
+        "immediate"
+      ],
+      [
+        "immediate_fixed",
+        "immediate"
+      ]
+    ],
+    "changed_from_c1c2": {
+      "seeds": [
+        78042,
+        78043,
+        78044
+      ],
+      "families": [
+        "spread",
+        "proportional",
+        "concentrated"
+      ],
+      "arms": [
+        "dt_queue",
+        "edf",
+        "immediate",
+        "immediate_fixed"
+      ],
+      "stream_seed_base": 88000,
+      "stress_seed": 98000
+    }
+  },
+  "analysis": {
+    "alpha": 0.05,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 1
+  }
+}

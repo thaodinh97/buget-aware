@@ -1,0 +1,70 @@
+{
+  "summary": {
+    "requests": 12,
+    "events": 5,
+    "deadline_misses": 8,
+    "deadline_success_rate": 0.3333333333333333,
+    "joint_success_requests": 3,
+    "latency_mean_seconds": 15.759909680229981,
+    "latency_p95_seconds": 20.30435975961205,
+    "latency_max_seconds": 21.124073518530196,
+    "waiting_mean_seconds": 5.10050736356401,
+    "service_seconds": 51.28051969999797,
+    "round_seconds": 50.424477599994134,
+    "lateness_total_seconds": 44.23207665954402,
+    "round_over_budget_events": 1,
+    "forced_over_budget_events": 2,
+    "service_over_budget_events": 1,
+    "round_overrun_seconds": 1.7134238750031727,
+    "within_budget_requests": 11,
+    "full_requests": 12,
+    "rows_x_rounds": 5349200,
+    "makespan_seconds": 53.322144599998865,
+    "predictor": "immediate",
+    "kind": "baseline",
+    "exact_all_events": true,
+    "bit_exact": true,
+    "alive_rows": 107681,
+    "threshold_final": 4.424494728446007,
+    "threshold_seconds_total": 0.12838790000023437,
+    "plan_seconds_total": 0.0037661000023945235,
+    "sync_seconds_total": 0.000705099999322556,
+    "validation_macro_f1": 0.9669343123237241,
+    "validation_fpr": 0.04521306657624053,
+    "validation_recall_attack": 0.9793145406611236,
+    "validation_macro_f1_default_threshold": 0.9627933477236776,
+    "validation_fpr_default_threshold": 0.059003051881993895,
+    "validation_recall_attack_default_threshold": 0.9805820320421821,
+    "calibration_macro_f1": 0.954198559861175,
+    "calibration_fpr": 0.07141201020171574,
+    "calibration_recall_attack": 0.9794367153036987,
+    "calibration_macro_f1_default_threshold": 0.9521312387321577,
+    "calibration_fpr_default_threshold": 0.08416415488059355,
+    "calibration_recall_attack_default_threshold": 0.9816084153376314
+  },
+  "verify_bit_exact": {
+    "bit_exact": true,
+    "shards_checked": 4,
+    "per_shard": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+    },
+    "included_equals_active": true,
+    "exact": true,
+    "structure_ok": true
+  },
+  "weights_sha256": {
+    "0": "c4c49691649e3bce44dc31e1ee75c6db60bc84df8983a644ffa3ce865693245c",
+    "1": "4526032892e9e123b17dc87262ced14aed8ab938af5cb0fcab52c1a3be9c48b8",
+    "2": "4a0198cdf7673183c4ece1cb26fc6e9040f87e9b82fac68a2845a8ff4c2d5e5e",
+    "3": "ac23b18a978c2f05e8c393bba0dc6b2587873809916c408808f60d2b7a866e03"
+  },
+  "shard_rounds": {
+    "0": 20,
+    "1": 20,
+    "2": 20,
+    "3": 20
+  }
+}
